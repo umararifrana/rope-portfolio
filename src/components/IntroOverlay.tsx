@@ -64,7 +64,7 @@ export default function IntroOverlay({
         transition: `transform ${LIFT_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`,
       }}
       role="presentation"
-      aria-hidden={leaving}
+      aria-hidden="true"
     >
       {/* faint amber glow behind the name */}
       <div
@@ -74,11 +74,9 @@ export default function IntroOverlay({
             'radial-gradient(closest-side, rgba(217,154,43,0.13), transparent)',
         }}
       />
-      <p className="sr-only">{SITE.name} — portfolio</p>
-      <h1
-        aria-hidden
-        className="intro-name relative px-4 text-center text-[clamp(2rem,9vw,5.25rem)] font-extrabold leading-none tracking-[0.08em]"
-      >
+      {/* Decorative name slam — a <p>, not an <h1>: the hero already
+          carries the page's single h1 with the same name. */}
+      <p className="intro-name relative px-4 text-center text-[clamp(2rem,9vw,5.25rem)] font-extrabold leading-none tracking-[0.08em]">
         {letters.map((ch, i) =>
           ch === ' ' ? (
             <span key={i} className="inline-block w-[0.45em]" />
@@ -92,7 +90,7 @@ export default function IntroOverlay({
             </span>
           ),
         )}
-      </h1>
+      </p>
       <div
         className="intro-line mt-6 h-[2px] w-[min(420px,64vw)] bg-[#D99A2B]"
         style={{ animationDelay: '950ms' }}
