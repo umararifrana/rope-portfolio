@@ -43,14 +43,26 @@ export default function SpeechBubble() {
   }, [bubbleText, bubbleVisible]);
 
   // ---- follow the character (direct DOM transform, no re-render) -----------
+  const visibleRef = useRef(false);
+  visibleRef.current = bubbleVisible;
   useEffect(() => {
     let raf = 0;
+    // Cache the bubble size: reading offsetWidth/Height every frame
+    // forces layout 60x/sec even while the bubble is invisible.
+    let bubbleW = 260;
+    let bubbleH = 80;
+    let lastX = -9999;
+    let lastY = -9999;
+    const ro = new ResizeObserver(() => {
+      const el = wrapRef.current;
+      if (el) { bubbleW = el.offsetWidth || 260; bubbleH = el.offsetHeight || 80; }
+    });
+    if (wrapRef.current) ro.observe(wrapRef.current);
     const loop = () => {
       raf = requestAnimationFrame(loop);
+      if (!visibleRef.current) return; // invisible: zero work
       const el = wrapRef.current;
       if (!el || (!characterScreenPos.ready && !guideScreenPos.ready)) return;
-      const bubbleW = el.offsetWidth || 260;
-      const bubbleH = el.offsetHeight || 80;
       let x: number;
       let y: number;
       let mode: 'side' | 'below' = 'side';
@@ -76,7 +88,10 @@ export default function SpeechBubble() {
       // Clamp inside the viewport.
       x = Math.min(Math.max(10, x), window.innerWidth - bubbleW - 10);
       y = Math.min(Math.max(70, y), window.innerHeight - bubbleH - 10);
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (Math.abs(x - lastX) > 0.5 || Math.abs(y - lastY) > 0.5) {
+        lastX = x; lastY = y;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
       // Point the little tail at him: right side normally, top when below.
       if (tailRef.current && tailMode.current !== mode) {
         tailMode.current = mode;
@@ -93,7 +108,7 @@ export default function SpeechBubble() {
       }
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, []);
 
   return (

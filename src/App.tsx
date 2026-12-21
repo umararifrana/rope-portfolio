@@ -87,6 +87,20 @@ export default function App() {
   const [introRevealed, setIntroRevealed] = useState(prefersReducedMotion);
   const [introMounted, setIntroMounted] = useState(!prefersReducedMotion);
   const [modelFailed, setModelFailed] = useState(false);
+  // Defer the heavy 3D guide (three.js chunk + 2.1MB GLB parse) until
+  // the intro has revealed and the browser is idle — the medallion
+  // covers his spot, so first paint/scroll never fight the model load.
+  const [guideReady, setGuideReady] = useState(false);
+  useEffect(() => {
+    if (!introRevealed) return;
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) {
+      const id = ric(() => setGuideReady(true), { timeout: 1500 });
+      return () => (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setGuideReady(true), 600);
+    return () => window.clearTimeout(t);
+  }, [introRevealed]);
   const { progress, active } = useLoadProgress();
   const lastSaidSection = useRef<string | null>(null);
 
@@ -95,7 +109,7 @@ export default function App() {
   // ---- Lenis + GSAP ticker --------------------------------------------------
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.95, // 1.15 felt like scroll lag; 0.95 stays smooth, answers sooner
       smoothWheel: !prefersReducedMotion,
     });
     lenisRef.current = lenis;
@@ -246,7 +260,7 @@ export default function App() {
         <Contact />
       </main>
 
-      {MODEL3D && webgl && !modelFailed ? (
+      {MODEL3D && webgl && !modelFailed && guideReady ? (
         <>
           {/* The real 3D model, posed once (arms up, gripping the rope)
               in an anchored container. No <Scene/>, no physics — only

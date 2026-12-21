@@ -154,7 +154,7 @@ export default function SpaceScene({
       return;
     }
     renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, lowPower ? 1.15 : 1.5),
+      Math.min(window.devicePixelRatio || 1, lowPower ? 1.15 : 1.35),
     );
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';

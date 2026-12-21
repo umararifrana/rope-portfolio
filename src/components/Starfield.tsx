@@ -30,18 +30,22 @@ export default function Starfield() {
     if (!ctx) return;
 
     let stars: Star[] = [];
+    let viewW = 0;
+    let viewH = 0;
     let raf = 0;
     let running = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25); // tiny stars: 1.25 is plenty, far less fill
 
     const build = () => {
       const w = document.documentElement.clientWidth;
       const h = window.innerHeight;
+      viewW = w;
+      viewH = h;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
-      const count = Math.min(190, Math.max(70, Math.floor((w * h) / 11000)));
+      const count = Math.min(w < 768 ? 95 : 150, Math.max(60, Math.floor((w * h) / 14000)));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -54,8 +58,9 @@ export default function Starfield() {
     };
 
     const draw = (t: number) => {
-      const w = document.documentElement.clientWidth;
-      const h = window.innerHeight;
+      // Cached in build(): reading clientWidth every frame forces layout.
+      const w = viewW;
+      const h = viewH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const scroll = window.scrollY || 0;
@@ -77,10 +82,14 @@ export default function Starfield() {
       ctx.globalAlpha = 1;
     };
 
+    let lastDraw = 0;
     const loop = (t: number) => {
       if (!running) return;
-      draw(t);
       raf = requestAnimationFrame(loop);
+      // Twinkle is slow: 30fps looks identical, halves canvas cost.
+      if (t - lastDraw < 33) return;
+      lastDraw = t;
+      draw(t);
     };
 
     build();

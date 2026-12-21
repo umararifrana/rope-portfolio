@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const SRC = '/portrait-dots-v1.jpg'; // sampled for the light dots
 const CUTOUT = '/portrait-cutout-v1.webp'; // the visible photo, background removed
-const GRID = 120; // sampling resolution (GRID x GRID cells max)
+const GRID = 96; // sampling resolution (GRID x GRID cells max)
 const BG_THRESHOLD = 0.8; // luminance above this can be background
 
 type Dot = {
@@ -24,6 +24,8 @@ type Dot = {
   bx: number; // burst direction x
   by: number; // burst direction y
   burst: number; // burst distance factor
+  color: string; // precomputed fillStyle (no per-frame string building)
+  rf: number; // radius factor
 };
 
 function buildDots(img: HTMLImageElement): Dot[] {
@@ -90,6 +92,8 @@ function buildDots(img: HTMLImageElement): Dot[] {
         bx: Math.cos(ang),
         by: Math.sin(ang),
         burst: 0.3 + Math.random() * 0.9,
+        color: `rgb(${Math.round(196 + 59 * lum[idx])},${Math.round(142 + 98 * lum[idx])},${Math.round(52 + 144 * lum[idx])})`,
+        rf: 0.5 + lum[idx] * 1.35,
       });
     }
   }
@@ -134,7 +138,7 @@ export default function DotPortrait() {
     let visible = true;
     let w = 0;
     let h = 0;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
@@ -154,9 +158,15 @@ export default function DotPortrait() {
     );
     io.observe(wrap);
 
+    let lastDraw = 0;
     const draw = (t: number) => {
       raf = requestAnimationFrame(draw);
-      if (!visible || w === 0) return;
+      if (!visible || w === 0 || document.hidden) return;
+      // Idle twinkle at 30fps; full rate only during burst/pointer play.
+      const s0 = stateRef.current;
+      const active = s0.burstStart > 0 || t - s0.lastPointer < 900;
+      if (!active && t - lastDraw < 33) return;
+      lastDraw = t;
       const s = stateRef.current;
       if (!reduced) {
         const idle = !s.pointerSeen || t - s.lastPointer > 2600;
@@ -198,12 +208,9 @@ export default function DotPortrait() {
         const tw = reduced ? 0.9 : 0.7 + 0.3 * Math.sin(t * 0.0022 + d.phase);
         const alpha = (0.3 + d.l * 0.45) * tw * (1 - burst * 0.45);
         if (alpha <= 0.01) continue;
-        const r = Math.max(0.5, (0.5 + d.l * 1.35) * (w / 300));
-        const red = Math.round(196 + (255 - 196) * d.l);
-        const green = Math.round(142 + (240 - 142) * d.l);
-        const blue = Math.round(52 + (196 - 52) * d.l);
+        const r = Math.max(0.5, d.rf * (w / 300));
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = `rgb(${red},${green},${blue})`;
+        ctx.fillStyle = d.color;
         ctx.beginPath();
         ctx.arc(px, py, r, 0, Math.PI * 2);
         ctx.fill();

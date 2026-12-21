@@ -22,7 +22,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#050a14]/75 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#050a14]/85 backdrop-blur-sm">
       {/* The right padding is NOT decoration — it reserves the stuck
           guide's strip. His static rope hangs at a fixed x near the right
           edge (mobile: viewport −66…−62px; ≥768px: −98…−94px) and crosses

@@ -1199,13 +1199,13 @@ export default function GuideModel3D({ onFail }: { onFail: () => void }) {
         <GuideErrorBoundary onFail={onFail}>
           <Canvas
             frameloop={prefersReducedMotion ? 'demand' : 'always'}
-            dpr={[1, 2]}
+            dpr={[1, 1.5]} // small anchored figure: 1.5 caps GPU fill, still crisp
             camera={{ fov: 30, position: [0, 0, 4.6], near: 0.1, far: 30 }}
             gl={{
               antialias: true,
               alpha: true,
               powerPreference: 'high-performance',
-              preserveDrawingBuffer: true,
+              preserveDrawingBuffer: false, // true forces a full buffer copy every frame
             }}
             style={{ pointerEvents: 'none' }}
           >
