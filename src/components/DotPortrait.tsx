@@ -11,8 +11,14 @@
  */
 import { useEffect, useRef, useState } from 'react';
 
-const SRC = '/portrait-dots-v1.jpg'; // sampled for the light dots
+// Sampled for the light dots only: buildDots downscales to 360 then a
+// 96x96 grid, so a 360px source (18 KB) gives the same dots as the old
+// 1000px one (82 KB) — verified grid luminance differs by ~0.2/255.
+const SRC = '/portrait-dots-v2.jpg';
 const CUTOUT = '/portrait-cutout-v1.webp'; // the visible photo, background removed
+// Full-size photo, loaded ONLY if the cutout fails, so the emergency
+// fallback stays sharp at display size. Never fetched on a normal visit.
+const FALLBACK = '/portrait-dots-v1.jpg';
 const GRID = 96; // sampling resolution (GRID x GRID cells max)
 const BG_THRESHOLD = 0.8; // luminance above this can be background
 
@@ -280,10 +286,13 @@ export default function DotPortrait() {
             <img
               src={imgSrc}
               alt="Umar Arif Rana in a black suit, white shirt and black tie, background removed"
+              width={1000}
+              height={1000}
+              fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"
               draggable={false}
               onError={() => {
-                if (imgSrc !== SRC) setImgSrc(SRC);
+                if (imgSrc !== FALLBACK) setImgSrc(FALLBACK);
                 else setFailed(true);
               }}
             />

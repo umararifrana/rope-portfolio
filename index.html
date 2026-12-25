@@ -7,6 +7,16 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071512" />
+    <!-- Hero portrait is the largest above-the-fold image; preload it so
+         the browser fetches it in parallel with the JS bundle instead of
+         discovering it only after React renders the hero. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/portrait-cutout-v1.webp"
+      fetchpriority="high"
+    />
 
     <!-- Inter — the theme's font (see --font-sans in src/index.css).
          Loaded from Google Fonts with display=swap so text never waits. -->
