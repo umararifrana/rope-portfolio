@@ -69,7 +69,7 @@ const ORBIT_PROJECTS: OrbitProject[] = [
     detail:
       'An API-first Python/Flask scraper that calls the site’s own public APIs instead of driving a browser — 581+ product reviews into clean spreadsheets, delivered free instead of a paid scraping service.',
     tech: ['Python', 'Flask', 'Web scraping'],
-    href: 'https://github.com/umararif4472-arch/target-reviews-scraper',
+    href: 'https://github.com/umararifrana/target-reviews-scraper',
     hrefLabel: 'See the code',
   },
   {
@@ -78,7 +78,7 @@ const ORBIT_PROJECTS: OrbitProject[] = [
     detail:
       'Exact integer-paisa maths (no rounding errors, ever), smart settlement suggestions and JazzCash / Easypaisa / bank payment requests. Built from scratch at the Riphah Computing Challenge Cup.',
     tech: ['Flutter', 'Node.js', 'REST API'],
-    href: 'https://umararif4472-arch.github.io/homesplit-web/',
+    href: 'https://umararifrana.github.io/homesplit-web/',
     hrefLabel: 'Try the demo',
   },
   {

@@ -37,7 +37,7 @@ export const SITE = {
 // ---------------------------------------------------------------------------
 export const CONTACT = {
   email: 'umararif4472@gmail.com',
-  github: 'https://github.com/umararif4472-arch',
+  github: 'https://github.com/umararifrana',
   /** Umar's real LinkedIn profile (verified from his signed-in profile). */
   linkedin: 'https://www.linkedin.com/in/umar-arif-rana-36118a382/',
   /** Umar's primary Instagram (confirmed by him 2026-12-17). */
@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
       'NeighborMart is a complete marketplace (Flutter app + React web) with four sections — Items & Tools, Vehicles, Properties and Arenas & Venues — where neighbours borrow, rent and sell in PKR. It runs on Firebase with Cloudinary photo uploads, trust scores, an admin moderation panel and a fully verified test suite (500+ automated tests across app and web). I designed, built and shipped it solo.',
     tech: ['Flutter', 'React', 'TypeScript', 'Firebase', 'Cloudinary'],
     liveUrl: 'https://neighbormart-7eff0.web.app',
-    codeUrl: 'https://github.com/umararif4472-arch/neighbormart',
+    codeUrl: 'https://github.com/umararifrana/neighbormart',
     gradient: ['#0b3b36', '#D99A2B'],
     coverLabel: 'NM',
   },
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     description:
       'HomeSplit splits shared-house shopping and expenses with exact integer-paisa maths — no floating-point rounding errors, ever. It has smart settlement suggestions, payment-request confirmations for JazzCash/Easypaisa/Bank, receipt upload with a verify/dispute audit trail, and real auth (email + PIN sessions and Google sign-in). Built from scratch — Flutter app plus a zero-dependency Node API — inside a 5-hour hackathon window.',
     tech: ['Flutter', 'Dart', 'Node.js', 'REST API'],
-    liveUrl: 'https://umararif4472-arch.github.io/homesplit-web/',
+    liveUrl: 'https://umararifrana.github.io/homesplit-web/',
     // No codeUrl on purpose: the HomeSplit repo is PRIVATE, so a public
     // "Source code" button would 404 for every visitor. The live demo
     // link above is the public way in.
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     description:
       'During my IT internship at Artistic Milliners I built this scraper for free instead of paying for scraping services. Instead of driving a browser that gets blocked, it calls the site’s own public APIs directly, extracting 581+ product reviews into clean spreadsheets — a $0/month pipeline replacing tools that cost $16–250/month.',
     tech: ['Python', 'Flask', 'curl_cffi', 'pandas'],
-    codeUrl: 'https://github.com/umararif4472-arch/target-reviews-scraper',
+    codeUrl: 'https://github.com/umararifrana/target-reviews-scraper',
     gradient: ['#402b0b', '#D99A2B'],
     coverLabel: 'TS',
   },
@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     description:
       'A complete clinic website with a React front end and a Django back end: services, doctor listings, appointment flows and a real database behind it. One of my full-stack web projects, built with a clean front-end/back-end split.',
     tech: ['React', 'Django', 'JavaScript', 'Python'],
-    codeUrl: 'https://github.com/umararif4472-arch/Dental-Clinic',
+    codeUrl: 'https://github.com/umararifrana/Dental-Clinic',
     gradient: ['#0d2f3a', '#4fb0c6'],
     coverLabel: 'DC',
   },

@@ -5,7 +5,7 @@ welcomes you, follows you as you scroll, explains every section in a speech
 bubble — and **gets scared if you scroll too fast**.
 
 **Live:** https://rope-portfolio.web.app/ (Firebase Hosting)
-**Code:** https://github.com/umararif4472-arch/rope-portfolio
+**Code:** https://github.com/umararifrana/rope-portfolio
 
 Built with React + Vite + TypeScript, Three.js (@react-three/fiber + drei),
 GSAP + ScrollTrigger, Lenis smooth scrolling, Zustand and Tailwind CSS.
@@ -163,7 +163,7 @@ service-account auth on this machine — that's why the REST script exists).
 
 A ready workflow lives in `.github/workflows/deploy.yml` — it builds with
 `VITE_BASE=/rope-portfolio/` and deploys on push to `main`:
-https://umararif4472-arch.github.io/rope-portfolio/
+https://umararifrana.github.io/rope-portfolio/
 
 ### Vercel
 
