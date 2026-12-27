@@ -51,6 +51,7 @@ Python, REST APIs, and offline-first mobile app development.
 - SmileCare Dental — a dental clinic website with online appointment
   booking and a 3D teeth model. React + Django.
   Live: https://smilecare-dental-clinic.web.app/
+  Project page: https://umararifrana.web.app/projects/smilecare-dental/
 - Target Reviews Scraper — a Python/Flask tool built during an IT
   internship at Artistic Milliners that collects product reviews through
   public APIs at zero monthly cost.
@@ -71,6 +72,7 @@ Python, REST APIs, and offline-first mobile app development.
 - About / Who is Umar Arif: https://umararifrana.web.app/about-umar-arif/
 - NeighborMart project page: https://umararifrana.web.app/projects/neighbormart/
 - PaperPilot project page: https://umararifrana.web.app/projects/paperpilot/
+- SmileCare Dental project page: https://umararifrana.web.app/projects/smilecare-dental/
 - 3D World: https://umararifrana.web.app/world/
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
 - GitHub: https://github.com/umararifrana
