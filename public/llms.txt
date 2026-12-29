@@ -44,6 +44,12 @@ Python, REST APIs, and offline-first mobile app development.
   on-device OCR text extraction. In active development, growing into an
   AI study assistant.
   Project page: https://umararifrana.web.app/projects/paperpilot/
+- JustMade — a house-design system by Umar Arif Rana: users build
+  their house from scratch in 3D through a guided 12-step flow, with
+  rule-based design suggestions, physics/safety warnings and a safety
+  score at every step, plus material and cost estimates in PKR for
+  Pakistani plot sizes (marla). Web first, app afterwards.
+  Live: https://justmade.web.app/
 - HomeSplit / SharedNest — a shared-living expense app built for the
   Riphah Computing Challenge Cup (RC3): exact bill splitting, settlements,
   and receipt verification. Flutter + Node API.

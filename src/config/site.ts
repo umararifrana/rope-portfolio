@@ -99,6 +99,17 @@ export const PROJECTS: Project[] = [
     coverLabel: 'NM',
   },
   {
+    title: 'JustMade',
+    tagline: 'Design your own house from scratch in 3D — with safety warnings at every step.',
+    description:
+      'JustMade lets you build your house the way you want it: a guided 12-step builder from plot and foundation to rooms, stairs, roof and finishing, with direct 3D editing. Rule-based design suggestions help as you go, and anything against basic physics or safety rules — long unsupported spans, steep stairs, poor ventilation — is flagged with a reason, a fix and a safety score. It also estimates materials and cost in PKR for Pakistani plot sizes (marla). Web first, app next; checks are guidance, not a replacement for a structural engineer.',
+    tech: ['JavaScript', 'Three.js', 'Firebase'],
+    liveUrl: 'https://justmade.web.app/',
+    // No codeUrl on purpose: the JustMade repo is not public yet.
+    gradient: ['#171B42', '#7A6FF0'],
+    coverLabel: 'JM',
+  },
+  {
     title: 'HomeSplit (SharedNest)',
     tagline: 'Shared-living expense splitter built in 5 hours at the Riphah Computing Challenge Cup.',
     description:
