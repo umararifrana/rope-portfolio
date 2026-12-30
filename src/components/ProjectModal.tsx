@@ -131,7 +131,7 @@ export default function ProjectModal({
               rel="noreferrer"
               className="rounded-full bg-[#D99A2B] px-5 py-2.5 text-sm font-semibold text-[#071512] transition hover:bg-[#e8ab3d] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              View live ↗
+              {project.liveLabel ?? 'View live'} ↗
             </a>
           )}
           {project.codeUrl && (

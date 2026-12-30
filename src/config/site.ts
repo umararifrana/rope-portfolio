@@ -72,6 +72,8 @@ export interface Project {
   tech: string[];
   /** Live/demo link (optional). */
   liveUrl?: string;
+  /** Label for the live link in the modal (default "View live"). */
+  liveLabel?: string;
   /** Source code link (optional). */
   codeUrl?: string;
   /**
@@ -108,6 +110,19 @@ export const PROJECTS: Project[] = [
     // No codeUrl on purpose: the JustMade repo is not public yet.
     gradient: ['#171B42', '#7A6FF0'],
     coverLabel: 'JM',
+  },
+  {
+    title: 'PaperPilot',
+    tagline: 'Offline-first document toolkit for students — your papers, organised by your own subjects.',
+    description:
+      'PaperPilot is a Flutter Android app I am building for students: an offline-first toolkit for PDFs, Word, Excel, PowerPoint, text and image documents that works without internet. You create and confirm your own subjects — nothing is preset for you — and documents are organised by subject and type, with on-device OCR for scanned pages. It is in active development, growing into an AI study assistant with notes, quizzes and viva practice.',
+    tech: ['Flutter', 'Dart', 'Firebase', 'OCR'],
+    // No store/code link yet: PaperPilot is still in development and its
+    // repo is private. The project page is the public way in.
+    liveUrl: '/projects/paperpilot/',
+    liveLabel: 'Project page',
+    gradient: ['#1e3a33', '#d99a2b'],
+    coverLabel: 'PP',
   },
   {
     title: 'HomeSplit (SharedNest)',
