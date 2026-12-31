@@ -54,6 +54,7 @@ Python, REST APIs, and offline-first mobile app development.
   Riphah Computing Challenge Cup (RC3): exact bill splitting, settlements,
   and receipt verification. Flutter + Node API.
   Live: https://umararifrana.github.io/homesplit-web/
+  Project page: https://umararifrana.web.app/projects/homesplit/
 - SmileCare Dental — a dental clinic website with online appointment
   booking and a 3D teeth model. React + Django.
   Live: https://smilecare-dental-clinic.web.app/
@@ -79,6 +80,7 @@ Python, REST APIs, and offline-first mobile app development.
 - NeighborMart project page: https://umararifrana.web.app/projects/neighbormart/
 - PaperPilot project page: https://umararifrana.web.app/projects/paperpilot/
 - SmileCare Dental project page: https://umararifrana.web.app/projects/smilecare-dental/
+- HomeSplit project page: https://umararifrana.web.app/projects/homesplit/
 - 3D World: https://umararifrana.web.app/world/
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
 - GitHub: https://github.com/umararifrana
