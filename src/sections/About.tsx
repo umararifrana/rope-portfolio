@@ -35,6 +35,15 @@ export default function About() {
             machine — it&apos;s done when it&apos;s tested, verified and live
             in someone else&apos;s hands.
           </p>
+          <p className="reveal mt-4 text-base leading-relaxed text-white/75 sm:text-lg">
+            Beyond web and mobile, I&apos;m building toward{' '}
+            <span className="font-semibold text-white">cyber security</span>{' '}
+            and <span className="font-semibold text-white">AI engineering</span>{' '}
+            — learning how systems get attacked so I can build ones that
+            resist, and using AI where it solves a real problem, like
+            NeighborMart&apos;s AI camera and Smart Search. Defensive and
+            ethical, always: my own systems, detection and awareness.
+          </p>
           <dl className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {FACTS.map((f) => (
               <div
