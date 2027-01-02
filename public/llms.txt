@@ -50,6 +50,7 @@ Python, REST APIs, and offline-first mobile app development.
   score at every step, plus material and cost estimates in PKR for
   Pakistani plot sizes (marla). Web first, app afterwards.
   Live: https://justmade.web.app/
+  Project page: https://umararifrana.web.app/projects/justmade/
 - HomeSplit / SharedNest — a shared-living expense app built for the
   Riphah Computing Challenge Cup (RC3): exact bill splitting, settlements,
   and receipt verification. Flutter + Node API.
@@ -81,6 +82,7 @@ Python, REST APIs, and offline-first mobile app development.
 - PaperPilot project page: https://umararifrana.web.app/projects/paperpilot/
 - SmileCare Dental project page: https://umararifrana.web.app/projects/smilecare-dental/
 - HomeSplit project page: https://umararifrana.web.app/projects/homesplit/
+- JustMade project page: https://umararifrana.web.app/projects/justmade/
 - 3D World: https://umararifrana.web.app/world/
 - LinkedIn: https://www.linkedin.com/in/umar-arif-rana-36118a382/
 - GitHub: https://github.com/umararifrana
